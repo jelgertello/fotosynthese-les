@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Fotosynthese Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+    function checkQuiz() {
+        const totalQuestions = 5;
+        let score = 0;
+        const answers = ["a", "b", "a", "b", "c"];
+        for (let i = 1; i <= totalQuestions; i++) {
+            const options = document.getElementsByName('q' + i);
+            for (const option of options) {
+                if (option.checked) {
+                    if (option.value === answers[i-1]) {
+                        score++;
+                    }
+                }
+            }
+        }
+        alert('Je hebt ' + score + ' van de ' + totalQuestions + ' vragen goed!');
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Fotosynthese Quiz</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="theorie.html">Theorie</a></li>
+                <li><a href="samenvatting.html">Samenvatting</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <form id="quizForm">
+            <ol>
+                <li>
+                    Wat is fotosynthese?
+                    <ul>
+                        <li><label><input type="radio" name="q1" value="a"> Proces waarbij planten lichtenergie omzetten in chemische energie.</label></li>
+                        <li><label><input type="radio" name="q1" value="b"> Proces waarbij planten zuurstof opnemen.</label></li>
+                        <li><label><input type="radio" name="q1" value="c"> Proces waarbij planten water drinken.</label></li>
+                    </ul>
+                </li>
+                <li>
+                    Welke stoffen nemen planten op tijdens fotosynthese?
+                    <ul>
+                        <li><label><input type="radio" name="q2" value="a"> Zuurstof en glucose.</label></li>
+                        <li><label><input type="radio" name="q2" value="b"> Koolstofdioxide en water.</label></li>
+                        <li><label><input type="radio" name="q2" value="c"> Glucose en water.</label></li>
+                    </ul>
+                </li>
+                <li>
+                    Waar vindt fotosynthese plaats?
+                    <ul>
+                        <li><label><input type="radio" name="q3" value="a"> In de bladgroenkorrels.</label></li>
+                        <li><label><input type="radio" name="q3" value="b"> In de wortels van de plant.</label></li>
+                        <li><label><input type="radio" name="q3" value="c"> In de bloemen.</label></li>
+                    </ul>
+                </li>
+                <li>
+                    Wat is de belangrijkste functie van chlorofyl?
+                    <ul>
+                        <li><label><input type="radio" name="q4" value="a"> Het maken van glucose.</label></li>
+                        <li><label><input type="radio" name="q4" value="b"> Licht absorberen om energie te vangen.</label></li>
+                        <li><label><input type="radio" name="q4" value="c"> Zuurstof afgeven.</label></li>
+                    </ul>
+                </li>
+                <li>
+                    Welke stof komt vrij tijdens fotosynthese?
+                    <ul>
+                        <li><label><input type="radio" name="q5" value="a"> Koolstofdioxide.</label></li>
+                        <li><label><input type="radio" name="q5" value="b"> Glucose.</label></li>
+                        <li><label><input type="radio" name="q5" value="c"> Zuurstof.</label></li>
+                    </ul>
+                </li>
+            </ol>
+            <button type="button" onclick="checkQuiz()">Check Antwoorden</button>
+        </form>
+    </main>
+    <footer>
+        <p>&copy; 2026 Biologie VMBO</p>
+    </footer>
+</body>
+</html>
